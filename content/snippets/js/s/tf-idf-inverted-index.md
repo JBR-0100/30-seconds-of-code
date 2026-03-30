@@ -208,8 +208,9 @@ const search = query => {
           Math.log(
             (documents.length + 1) / (invertedIndex.get(term).size + 1)
           ) + 1;
-         return score + tf * idf;
+        return score + tf * idf;
       }
+      return score;
     }, 0);
 
     if (score > 0) scores.set(docId, score);
